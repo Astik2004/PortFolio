@@ -1,0 +1,53 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: #05070b;
+    color: #f4f4f5;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  }
+
+  .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+}
+
+.bg-grid-subtle {
+  background-size: 44px 44px;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+}
+
+.hero-aura {
+  background:
+    radial-gradient(60% 45% at 20% 10%, rgba(16, 185, 129, 0.14) 0%, transparent 65%),
+    radial-gradient(50% 40% at 85% 15%, rgba(6, 182, 212, 0.11) 0%, transparent 65%);
+}
+
+.bento-card {
+  position: relative;
+  background: linear-gradient(180deg, rgba(16, 21, 30, 0.85) 0%, rgba(9, 12, 18, 0.94) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(12px);
+  transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.bento-card:hover {
+  border-color: rgba(16, 185, 129, 0.4);
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 18px 42px -14px rgba(16, 185, 129, 0.16);
+}
+
+.timeline-rail {
+  background: linear-gradient(180deg, rgba(16, 185, 129, 0.7) 0%, rgba(6, 182, 212, 0.45) 60%, rgba(255, 255, 255, 0.05) 100%);
+}
