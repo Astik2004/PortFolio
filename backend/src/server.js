@@ -15,18 +15,29 @@ const PORT = process.env.PORT || 5000;
 app.use(helmet());
 app.use(express.json({ limit: '1mb' }));
 
-const allowedOrigins = (process.env.CLIENT_URL || 'http://localhost:5173')
+const envOrigins = (process.env.CLIENT_URL || '')
   .split(',')
-  .map((o) => o.trim())
+  .map((o) => o.trim().replace(/\/+$/, ''))
   .filter(Boolean);
+
+const allowedOrigins = new Set([
+  'http://localhost:5173',
+  'https://astik-yadav.vercel.app',
+  ...envOrigins,
+]);
 
 app.use(
   cors({
     origin(origin, callback) {
-      if (!origin || allowedOrigins.includes(origin) || allowedOrigins.includes('*')) {
+      if (
+        !origin ||
+        allowedOrigins.has('*') ||
+        allowedOrigins.has(origin.replace(/\/+$/, '')) ||
+        /^https:\/\/astik-yadav(-[a-z0-9-]+)?\.vercel\.app$/i.test(origin)
+      ) {
         return callback(null, true);
       }
-      return callback(new Error('Not allowed by CORS'));
+      return callback(new Error(`Not allowed by CORS: ${origin}`));
     },
     credentials: true,
   })
