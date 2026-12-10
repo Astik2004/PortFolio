@@ -85,6 +85,10 @@ export default function Portfolio() {
   const { profile, experiences, projects, skillGroups } = data;
   const avatarSrc = profile?.avatarUrl || '/photo.avif';
 
+  useEffect(() => {
+    setImgError(false);
+  }, [avatarSrc]);
+
   const copyEmail = () => {
     if (!profile?.email) return;
     navigator.clipboard.writeText(profile.email);
@@ -127,13 +131,13 @@ export default function Portfolio() {
             <span>{profile?.name || 'Astik Yadav'}</span>
           </a>
 
-          <nav className="hidden items-center gap-6 font-mono text-xs text-zinc-400 md:flex">
-            <a href="#about" className="transition hover:text-emerald-400">01.About</a>
-            <a href="#experience" className="transition hover:text-emerald-400">02.Experience</a>
-            <a href="#projects" className="transition hover:text-emerald-400">03.Projects</a>
-            <a href="#architecture" className="transition hover:text-emerald-400">04.Architecture</a>
-            <a href="#skills" className="transition hover:text-emerald-400">05.Skills</a>
-            <a href="#contact" className="transition hover:text-emerald-400">06.Contact</a>
+          <nav className="hidden items-center gap-6 text-xs font-medium text-zinc-400 md:flex">
+            <a href="#about" className="transition hover:text-emerald-400">About</a>
+            <a href="#experience" className="transition hover:text-emerald-400">Experience</a>
+            <a href="#projects" className="transition hover:text-emerald-400">Projects</a>
+            <a href="#architecture" className="transition hover:text-emerald-400">Architecture</a>
+            <a href="#skills" className="transition hover:text-emerald-400">Skills</a>
+            <a href="#contact" className="transition hover:text-emerald-400">Contact</a>
           </nav>
 
           <div className="flex items-center gap-2">

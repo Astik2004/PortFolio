@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { ExternalLink, LogOut, Plus, Save, Trash2 } from 'lucide-react';
+import { ExternalLink, LogOut, Plus, Save, Trash2, Upload } from 'lucide-react';
 import { api } from '../lib/api';
 
 const TABS = ['Profile', 'Experience', 'Projects', 'Skills', 'Messages'];
@@ -87,6 +87,39 @@ export default function AdminDashboard() {
     const res = await api.put('/api/admin/profile', profile);
     setProfile(res.data);
     flash('Profile updated!');
+  };
+
+  const handlePhotoUpload = (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    const reader = new FileReader();
+    reader.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        const maxDim = 720;
+        let { width, height } = img;
+        if (width > maxDim || height > maxDim) {
+          if (width > height) {
+            height = Math.round((height * maxDim) / width);
+            width = maxDim;
+          } else {
+            width = Math.round((width * maxDim) / height);
+            height = maxDim;
+          }
+        }
+        const canvas = document.createElement('canvas');
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, width, height);
+        const compressed = canvas.toDataURL('image/jpeg', 0.82);
+        setProfile((prev) => ({ ...prev, avatarUrl: compressed }));
+        flash('Photo ready! Click "Save Profile" to publish.');
+      };
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(file);
   };
 
   const addExperience = async (e) => {
@@ -242,7 +275,35 @@ export default function AdminDashboard() {
               <Field label="GITHUB URL" value={profile.githubUrl} onChange={(v) => setProfile({ ...profile, githubUrl: v })} />
               <Field label="LINKEDIN URL" value={profile.linkedinUrl} onChange={(v) => setProfile({ ...profile, linkedinUrl: v })} />
               <Field label="RESUME PDF URL" value={profile.resumeUrl} onChange={(v) => setProfile({ ...profile, resumeUrl: v })} />
-              <Field label="PROFILE PHOTO URL" placeholder="https://... or /profile.jpg" value={profile.avatarUrl} onChange={(v) => setProfile({ ...profile, avatarUrl: v })} />
+              <div className="sm:col-span-2">
+                <label className="mb-1.5 block font-mono text-xs text-zinc-400">
+                  PROFILE PHOTO (Upload or Paste URL)
+                </label>
+                <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+                  <img
+                    src={profile.avatarUrl || '/photo.avif'}
+                    alt="Avatar preview"
+                    className="h-14 w-14 shrink-0 rounded-xl border border-white/15 object-cover object-top"
+                  />
+                  <input
+                    type="text"
+                    placeholder="https://... or /photo.avif"
+                    value={profile.avatarUrl || ''}
+                    onChange={(e) => setProfile({ ...profile, avatarUrl: e.target.value })}
+                    className="w-full rounded-xl border border-white/10 bg-[#07090d] px-3.5 py-2 text-sm text-white outline-none focus:border-emerald-500/60"
+                  />
+                  <label className="inline-flex shrink-0 cursor-pointer items-center gap-2 rounded-xl border border-emerald-500/40 bg-emerald-500/10 px-4 py-2 font-mono text-xs font-medium text-emerald-300 transition hover:bg-emerald-500/20">
+                    <Upload className="h-4 w-4" />
+                    Upload Photo
+                    <input
+                      type="file"
+                      accept="image/*"
+                      onChange={handlePhotoUpload}
+                      className="hidden"
+                    />
+                  </label>
+                </div>
+              </div>
             </div>
 
             <div>
