@@ -35,7 +35,7 @@ app.use(
         !origin ||
         allowedOrigins.has('*') ||
         allowedOrigins.has(origin.replace(/\/+$/, '')) ||
-        /^https:\/\/astik-yadav(-[a-z0-9-]+)?\.vercel\.app$/i.test(origin)
+        /^https:\/\/[a-z0-9-]+\.vercel\.app$/i.test(origin)
       ) {
         return callback(null, true);
       }
