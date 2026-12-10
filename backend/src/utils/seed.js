@@ -7,7 +7,7 @@ import SkillGroup from '../models/SkillGroup.js';
 
 export async function seedInitialData() {
   const adminEmail = (process.env.ADMIN_EMAIL || 'astikyadav4@gmail.com').toLowerCase();
-  const adminPassword = process.env.ADMIN_PASSWORD || 'Admin@123!';
+  const adminPassword = process.env.ADMIN_PASSWORD || 'Astik@123!';
 
   const existingAdmin = await Admin.findOne({ email: adminEmail });
   if (!existingAdmin) {
