@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
 import {
   ArrowUpRight,
   Check,
@@ -10,7 +9,6 @@ import {
   GraduationCap,
   Layers,
   Linkedin,
-  Lock,
   Mail,
   MapPin,
   Send,
@@ -149,14 +147,6 @@ export default function Portfolio() {
                 Resume <ArrowUpRight className="h-3.5 w-3.5" />
               </a>
             )}
-            <Link
-              to="/admin"
-              title="Admin CMS"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.03] px-2.5 py-1.5 font-mono text-xs text-zinc-400 transition hover:border-emerald-500/40 hover:text-emerald-300"
-            >
-              <Lock className="h-3.5 w-3.5" />
-              <span className="hidden sm:inline">Admin</span>
-            </Link>
           </div>
         </div>
       </header>
